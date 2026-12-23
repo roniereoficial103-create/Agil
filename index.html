@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ágil Soluções Visuais — Portal de Acompanhamento de Marketing</title>
+<style>
+  :root{
+    --bg:#0b0e13; --surface:#12161f; --surface2:#171c28; --border:#232a3a;
+    --text:#eef1f6; --muted:#9aa5b8; --accent:#22d3ee; --accent2:#f59e0b;
+    --green:#34d399; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:1020px;margin:0 auto;padding:28px 20px 56px}
+  header{padding:36px 0 8px;text-align:center}
+  .logo{font-size:15px;letter-spacing:.35em;color:var(--accent);font-weight:700;text-transform:uppercase}
+  h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin:10px 0 6px}
+  h1 .neon{color:var(--accent);text-shadow:0 0 18px rgba(34,211,238,.55)}
+  .sub{color:var(--muted);font-size:16px}
+  .sub a{color:var(--accent);text-decoration:none}
+  .updated{display:inline-block;margin-top:16px;padding:6px 14px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:13px;background:var(--surface)}
+  .updated b{color:var(--text)}
+  section{margin-top:40px}
+  h2{font-size:20px;font-weight:700;margin-bottom:6px}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+  .kpi{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:var(--radius);padding:22px 20px}
+  .kpi .num{font-size:36px;font-weight:800;line-height:1.1}
+  .kpi .num .unit{font-size:18px;color:var(--muted);font-weight:600}
+  .kpi .label{color:var(--muted);font-size:14px;margin-top:6px}
+  .kpi .delta{margin-top:10px;font-size:13px;font-weight:700;color:var(--green)}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 22px}
+  .bars{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+  .bar-row .bar-label span:first-child{color:var(--muted)}
+  .bar-row .bar-label b{font-size:16px}
+  .track{height:26px;background:#0d1119;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+  .fill{height:100%;border-radius:8px 0 0 8px;transition:width 1s ease}
+  .fill.before{background:#3b4356;width:3%}
+  .fill.after{background:linear-gradient(90deg,#0e7490,var(--accent));width:100%;box-shadow:0 0 16px rgba(34,211,238,.35)}
+  .callout{margin-top:20px;padding:16px 18px;border-left:4px solid var(--accent);background:rgba(34,211,238,.06);border-radius:0 12px 12px 0;font-size:15px}
+  .callout b{color:var(--accent)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+  .tag.reel{background:rgba(34,211,238,.14);color:var(--accent)}
+  .tag.car{background:rgba(245,158,11,.14);color:var(--accent2)}
+  td a{color:var(--text);text-decoration:none}
+  td a:hover{color:var(--accent)}
+  .growth{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .growth .big{font-size:52px;font-weight:800;line-height:1}
+  .growth .big small{display:block;font-size:14px;color:var(--muted);font-weight:600;margin-top:8px}
+  .growth p{color:var(--muted);font-size:15px;max-width:560px}
+  .growth p b{color:var(--text)}
+  .timeline{margin-top:22px;border-top:1px dashed var(--border);padding-top:18px;display:flex;gap:0;flex-wrap:wrap}
+  .point{flex:1;min-width:130px;text-align:center;position:relative;padding-top:18px}
+  .point::before{content:'';position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(34,211,238,.7)}
+  .point.future::before{background:var(--surface2);border:2px solid var(--border);box-shadow:none}
+  .point .v{font-weight:800;font-size:18px}
+  .point.future .v{color:var(--muted)}
+  .point .d{color:var(--muted);font-size:13px}
+  ul.next{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  ul.next li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;font-size:15px}
+  ul.next li b{display:block;margin-bottom:4px}
+  ul.next li span{color:var(--muted)}
+  footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px}
+  footer a{color:var(--accent);text-decoration:none}
+  @media(max-width:560px){.kpi .num{font-size:30px}th,td{padding:10px 6px;font-size:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">Ágil Soluções Visuais</div>
+    <h1>Portal de Acompanhamento<br>de <span class="neon">Marketing</span></h1>
+    <p class="sub">Instagram <a href="https://www.instagram.com/agilsolucoesvisuaisrr" target="_blank" rel="noopener">@agilsolucoesvisuaisrr</a> · Boa Vista/RR</p>
+    <span class="updated">Trabalho iniciado em <b>18/dez/2026</b> · Atualizado em <b>22/dez/2026</b></span>
+  </header>
+
+  <section>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="num">801</div>
+        <div class="label">Seguidores no Instagram</div>
+        <div class="delta">Acompanhamento semanal ativo</div>
+      </div>
+      <div class="kpi">
+        <div class="num">9.167</div>
+        <div class="label">Visualizações nos reels desde 18/dez</div>
+        <div class="delta">2 reels publicados</div>
+      </div>
+      <div class="kpi">
+        <div class="num">4.584 <span class="unit">views/reel</span></div>
+        <div class="label">Média de visualizações por reel</div>
+        <div class="delta">▲ mais de 30x a média anterior</div>
+      </div>
+      <div class="kpi">
+        <div class="num">73</div>
+        <div class="label">Curtidas nas postagens do período</div>
+        <div class="delta">+ 6 comentários</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Antes x depois</h2>
+    <p class="hint">Média de visualizações por reel — semana anterior ao início do trabalho (11 a 17/dez) contra o período atual (desde 18/dez).</p>
+    <div class="card">
+      <div class="bars">
+        <div class="bar-row">
+          <div class="bar-label"><span>Antes · 11–17/dez</span><b>~140 views</b></div>
+          <div class="track"><div class="fill before"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label"><span>Agora · desde 18/dez</span><b>4.584 views</b></div>
+          <div class="track"><div class="fill after"></div></div>
+        </div>
+      </div>
+      <div class="callout">O reel de estreia do trabalho, publicado em <b>18/dez</b>, alcançou <b>6.211 visualizações</b> e já é o <b>3º mais visto de toda a história da conta</b> (desde 2022).</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Postagens do período</h2>
+    <p class="hint">Conteúdos publicados desde o início do trabalho de marketing.</p>
+    <div class="card" style="padding:8px 22px">
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Formato</th><th class="num">Views</th><th class="num">Curtidas</th><th class="num">Comentários</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="https://www.instagram.com/reel/DhGrflLyQUo/" target="_blank" rel="noopener">18/dez</a></td>
+            <td><span class="tag reel">Reel</span></td>
+            <td class="num"><b>6.211</b></td><td class="num">28</td><td class="num">4</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.instagram.com/p/DhOZo3GoPus/" target="_blank" rel="noopener">21/dez</a></td>
+            <td><span class="tag car">Carrossel</span></td>
+            <td class="num">—</td><td class="num">5</td><td class="num">0</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.instagram.com/p/DhOaLJIoOzN/" target="_blank" rel="noopener">21/dez</a></td>
+            <td><span class="tag car">Carrossel</span></td>
+            <td class="num">—</td><td class="num">3</td><td class="num">0</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.instagram.com/reel/DhOaQ1-sT0l/" target="_blank" rel="noopener">21/dez</a></td>
+            <td><span class="tag reel">Reel</span></td>
+            <td class="num"><b>2.956</b></td><td class="num">32</td><td class="num">2</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.instagram.com/p/DhOa8sPoAAf/" target="_blank" rel="noopener">21/dez</a></td>
+            <td><span class="tag car">Carrossel</span></td>
+            <td class="num">—</td><td class="num">5</td><td class="num">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Engajamento de qualidade</h2>
+    <div class="card">
+      <p style="font-size:15px">A conta já teve picos de visualização antes — 8.032 views em 3/nov e 4.317 em 10/nov — mas com apenas <b>6–7 curtidas</b> cada. Os reels do período atual convertem visualização em interação: <b>28 e 32 curtidas</b>, além de comentários. É alcance com público interessado, não só número.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Crescimento de seguidores</h2>
+    <p class="hint">Registro semanal, toda terça-feira. O Instagram não exibe o histórico anterior da conta, então a curva começa no primeiro registro oficial.</p>
+    <div class="card">
+      <div class="growth">
+        <div class="big">801<small>seguidores em 22/dez/2026</small></div>
+        <p>Este é o <b>ponto de partida</b> do acompanhamento. A cada semana um novo registro entra aqui, e o próximo balanço já mostra a <b>curva de crescimento com número exato</b>.</p>
+      </div>
+      <div class="timeline">
+        <div class="point"><div class="v">801</div><div class="d">22/dez/2026</div></div>
+        <div class="point future"><div class="v">·</div><div class="d">29/dez/2026</div></div>
+        <div class="point future"><div class="v">·</div><div class="d">05/jan/2027</div></div>
+        <div class="point future"><div class="v">·</div><div class="d">12/jan/2027</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Próximos passos</h2>
+    <ul class="next">
+      <li><b>Manter a cadência</b><span>Dezembro já é o mês mais ativo da conta, com 11 publicações.</span></li>
+      <li><b>Foco em reels</b><span>É o formato que está puxando visualização e gente nova pro perfil.</span></li>
+      <li><b>Balanço semanal</b><span>Seguidores e desempenho registrados toda terça, direto neste portal.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Acompanhamento de marketing por <b>Daniell Santtos</b> · <a href="https://www.instagram.com/roniereooficial" target="_blank" rel="noopener">@roniereooficial</a><br>
+    Ágil Soluções Visuais — fachadas, luminosos, adesivos, lonas, neon led e totens · Boa Vista/RR
+  </footer>
+
+</div>
+</body>
+</html>
