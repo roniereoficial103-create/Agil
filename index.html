@@ -175,9 +175,48 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .reveal{opacity:1;transform:none}
   }
+
+  /* ============ v4: extra animation layer ============ */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));box-shadow:0 0 14px rgba(34,211,238,.8)}
+  #particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+  .reveal{opacity:0;transform:translateY(72px) scale(.95);filter:blur(8px);transition:opacity 1.05s cubic-bezier(.16,1,.3,1),transform 1.05s cubic-bezier(.16,1,.3,1),filter 1.05s ease}
+  .reveal.in{opacity:1;transform:none;filter:blur(0)}
+  .reveal-left{transform:translateX(-84px) scale(.96)}
+  .reveal-right{transform:translateX(84px) scale(.96)}
+  .reveal-zoom{transform:scale(.82);filter:blur(10px)}
+  .reveal-flip{transform:perspective(900px) rotateX(38deg) translateY(60px);transform-origin:50% 100%}
+  .reveal-left.in,.reveal-right.in,.reveal-zoom.in,.reveal-flip.in{transform:none}
+  .kicker::after{flex:0 0 0;transition:flex-basis 1.1s cubic-bezier(.16,1,.3,1) .25s}
+  .in .kicker::after,.kicker.in::after{flex-basis:64px}
+  h2{position:relative;display:inline-block}
+  h2::after{content:'';position:absolute;left:0;bottom:-8px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),transparent);transition:width 1.2s cubic-bezier(.16,1,.3,1) .3s}
+  .in h2::after{width:100%}
+  tbody tr{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,1,.3,1),background .18s ease}
+  .table-wrap.in tbody tr{opacity:1;transform:none}
+  .table-wrap.in tbody tr:nth-child(1){transition-delay:.10s}
+  .table-wrap.in tbody tr:nth-child(2){transition-delay:.22s}
+  .table-wrap.in tbody tr:nth-child(3){transition-delay:.34s}
+  .table-wrap.in tbody tr:nth-child(4){transition-delay:.46s}
+  .table-wrap.in tbody tr:nth-child(5){transition-delay:.58s}
+  .point{opacity:0;transform:translateY(30px) scale(.8);transition:opacity .8s ease,transform .8s cubic-bezier(.34,1.56,.64,1)}
+  .in .point{opacity:1;transform:none}
+  .in .point:nth-child(1){transition-delay:.15s}
+  .in .point:nth-child(2){transition-delay:.35s}
+  .in .point:nth-child(3){transition-delay:.55s}
+  .in .point:nth-child(4){transition-delay:.75s}
+  .hero .word{display:inline-block;opacity:0;transform:translateY(46px) rotate(2deg);animation:wordIn .95s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes wordIn{to{opacity:1;transform:none}}
+  .scroll-cue{margin:44px auto 0;width:26px;height:44px;border:2px solid rgba(255,255,255,.28);border-radius:14px;position:relative;animation:fadeUp 1s .7s ease both}
+  .scroll-cue::after{content:'';position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;border-radius:3px;background:var(--cyan);animation:cueDrop 1.8s ease-in-out infinite}
+  @keyframes cueDrop{0%{transform:translateY(0);opacity:1}70%{transform:translateY(16px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  .kpi{transform-style:preserve-3d;will-change:transform}
+  .float-slow{animation:floatY 5s ease-in-out infinite}
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<canvas id="particles"></canvas>
 
 <div class="aurora"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
 <div class="grid-overlay"></div>
@@ -201,13 +240,14 @@
 
   <header class="hero">
     <span class="badge"><span class="dot"></span> Acompanhamento ativo · atualização semanal</span>
-    <h1>Marketing que aparece.<br>Resultado que <span class="grad">se mede.</span></h1>
+    <h1><span class="word" style="animation-delay:.05s">Marketing</span> <span class="word" style="animation-delay:.16s">que</span> <span class="word" style="animation-delay:.27s">aparece.</span><br><span class="word" style="animation-delay:.42s">Resultado</span> <span class="word" style="animation-delay:.53s">que</span> <span class="word grad" style="animation-delay:.64s">se&nbsp;mede.</span></h1>
     <p class="lead">Portal de acompanhamento do Instagram da Ágil Soluções Visuais — seguidores, visualizações e desempenho dos conteúdos, com registro semanal.</p>
     <div class="hero-meta">
       <span>Instagram <b>@agilsolucoesvisuaisrr</b></span>
       <span>Início do trabalho <b>18/dez/2026</b></span>
       <span>Atualizado em <b>22/dez/2026</b></span>
     </div>
+      <div class="scroll-cue" aria-hidden="true"></div>
   </header>
 
   <div class="marquee" aria-hidden="true">
@@ -224,25 +264,25 @@
       <p class="hint">Primeira semana do trabalho de marketing: dois reels publicados e um salto de alcance em relação à média histórica recente da conta.</p>
     </div>
     <div class="kpis">
-      <div class="kpi reveal d1">
+      <div class="kpi reveal reveal-flip d1">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div class="num"><span class="count" data-target="801">0</span></div>
         <div class="label">Seguidores no Instagram</div>
         <div class="delta">▲ Registro semanal ativo</div>
       </div>
-      <div class="kpi reveal d2">
+      <div class="kpi reveal reveal-flip d2">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
         <div class="num"><span class="count" data-target="9167">0</span></div>
         <div class="label">Visualizações nos reels do período</div>
         <div class="delta">▲ 2 reels publicados</div>
       </div>
-      <div class="kpi reveal d3">
+      <div class="kpi reveal reveal-flip d3">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
         <div class="num"><span class="count" data-target="4584">0</span> <span class="unit">views/reel</span></div>
         <div class="label">Média de visualizações por reel</div>
         <div class="delta">▲ Mais de 30x a média anterior</div>
       </div>
-      <div class="kpi reveal d4">
+      <div class="kpi reveal reveal-flip d4">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
         <div class="num"><span class="count" data-target="73">0</span></div>
         <div class="label">Curtidas nas postagens do período</div>
@@ -257,7 +297,7 @@
       <h2>Antes x depois</h2>
       <p class="hint">Média de visualizações por reel — semana anterior ao início do trabalho (11 a 17/dez) contra o período atual (desde 18/dez).</p>
     </div>
-    <div class="card reveal d1" id="chart-card">
+    <div class="card reveal reveal-zoom d1" id="chart-card">
       <div class="bars">
         <div>
           <div class="bar-label"><span class="who">Antes · 11–17/dez</span><span class="val">~<span class="count" data-target="140">0</span> <small>views/reel</small></span></div>
@@ -278,7 +318,7 @@
       <h2>Postagens do período</h2>
       <p class="hint">Conteúdos publicados desde o início do trabalho de marketing. Toque na data para abrir a postagem no Instagram.</p>
     </div>
-    <div class="table-wrap reveal d1">
+    <div class="table-wrap reveal reveal-left d1">
       <table>
         <thead>
           <tr><th>Data</th><th>Formato</th><th class="num">Views</th><th class="num">Curtidas</th><th class="num">Comentários</th></tr>
@@ -312,7 +352,7 @@
         </tbody>
       </table>
     </div>
-    <div class="card reveal d2">
+    <div class="card reveal reveal-right d2">
       <div class="kicker">Leitura dos dados</div>
       <p class="reading">A conta já teve picos de visualização antes — 8.032 views em 3/nov e 4.317 em 10/nov — mas com apenas <b>6–7 curtidas</b> cada. Os reels do período atual convertem visualização em interação: <b>28 e 32 curtidas</b>, além de comentários. É alcance com público interessado, não só número.</p>
     </div>
@@ -344,9 +384,9 @@
       <h2>Próximos passos</h2>
     </div>
     <ul class="next">
-      <li class="reveal d1"><div class="ghost">01</div><span class="step">Cadência</span><b>Manter o ritmo de publicação</b><span>Dezembro já é o mês mais ativo da conta, com 11 publicações — constância é o que sustenta o alcance.</span></li>
-      <li class="reveal d2"><div class="ghost">02</div><span class="step">Formato</span><b>Foco em reels</b><span>É o formato que está puxando visualização e trazendo gente nova para o perfil.</span></li>
-      <li class="reveal d3"><div class="ghost">03</div><span class="step">Medição</span><b>Balanço semanal</b><span>Seguidores e desempenho registrados toda terça, direto neste portal.</span></li>
+      <li class="reveal reveal-left d1"><div class="ghost">01</div><span class="step">Cadência</span><b>Manter o ritmo de publicação</b><span>Dezembro já é o mês mais ativo da conta, com 11 publicações — constância é o que sustenta o alcance.</span></li>
+      <li class="reveal reveal-zoom d2"><div class="ghost">02</div><span class="step">Formato</span><b>Foco em reels</b><span>É o formato que está puxando visualização e trazendo gente nova para o perfil.</span></li>
+      <li class="reveal reveal-right d3"><div class="ghost">03</div><span class="step">Medição</span><b>Balanço semanal</b><span>Seguidores e desempenho registrados toda terça, direto neste portal.</span></li>
     </ul>
   </section>
 
@@ -358,7 +398,7 @@
     <div class="credit">
       <div class="f-brand">Acompanhamento de marketing</div>
       <p>Daniell Santtos · <a href="https://www.instagram.com/roniereooficial" target="_blank" rel="noopener">@roniereooficial</a><br>
-      Dados do Instagram <a href="https://www.instagram.com/agilsolucoesvisuaisrr" target="_blank" rel="noopener">@agilsolucoesvisuaisrr</a>, atualizados semanalmente.</p>
+      Dados do Instagram <a href="https://www.instagram.com/agilsolucoesvisuaisrr" target="_blank" rel="noopener">@agilsolucoesvisuaisrr</a>, atualizados semanalmente. <span style="color:var(--faint)">· v4</span></p>
     </div>
   </footer>
 
@@ -369,7 +409,7 @@
   var fmt = function(n){ return n.toLocaleString('pt-BR'); };
   function animateCount(el){
     var target = parseInt(el.getAttribute('data-target'), 10);
-    var dur = 1600, start = null;
+    var dur = 1900, start = null;
     function step(ts){
       if(!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
@@ -390,8 +430,84 @@
         io.unobserve(entry.target);
       }
     });
-  }, {threshold: 0.18});
+  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* scroll progress + parallax */
+  var progress = document.getElementById('progress');
+  var orbs = document.querySelectorAll('.orb');
+  var hero = document.querySelector('.hero');
+  var ticking = false;
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    orbs.forEach(function(orb, i){
+      orb.style.marginTop = (y * (0.05 + i * 0.035)) + 'px';
+    });
+    if(hero && y < window.innerHeight){
+      hero.style.transform = 'translateY(' + (y * 0.22) + 'px)';
+      hero.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.85));
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive: true});
+  onScroll();
+
+  /* rising particles */
+  var canvas = document.getElementById('particles');
+  var ctx = canvas.getContext('2d');
+  var W, H, parts = [];
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  var N = Math.min(70, Math.floor(window.innerWidth / 16));
+  for(var i = 0; i < N; i++){
+    parts.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2 + 0.6,
+      s: Math.random() * 0.55 + 0.18,
+      drift: Math.random() * 0.4 - 0.2,
+      a: Math.random() * 0.55 + 0.15,
+      hue: Math.random() < 0.75 ? '34,211,238' : '129,140,248'
+    });
+  }
+  function drawParts(){
+    ctx.clearRect(0, 0, W, H);
+    parts.forEach(function(pt){
+      pt.y -= pt.s;
+      pt.x += pt.drift + Math.sin(pt.y * 0.012) * 0.25;
+      if(pt.y < -6){ pt.y = H + 6; pt.x = Math.random() * W; }
+      if(pt.x < -6) pt.x = W + 6;
+      if(pt.x > W + 6) pt.x = -6;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(' + pt.hue + ',' + pt.a + ')';
+      ctx.shadowColor = 'rgba(' + pt.hue + ',.9)';
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+    requestAnimationFrame(drawParts);
+  }
+  drawParts();
+
+  /* 3D tilt on KPI cards */
+  document.querySelectorAll('.kpi').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = 'perspective(800px) rotateY(' + (px * 10) + 'deg) rotateX(' + (-py * 10) + 'deg) translateY(-6px)';
+    });
+    card.addEventListener('pointerleave', function(){ card.style.transform = ''; });
+  });
 })();
 </script>
 </body>
