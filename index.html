@@ -295,6 +295,66 @@
     .kpis{gap:14px}
     .kpi{padding:24px 20px}
   }
+
+  /* ============ v11: mobile fix + animated charts ============ */
+  html,body{overflow-x:hidden;max-width:100%}
+  img,svg{max-width:100%}
+  .ba-card{min-width:0}
+  .ba-num{overflow-wrap:normal}
+  /* clean timeline: dot in flow, never over the numbers */
+  .timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;border-top:0;padding-top:0}
+  .point{min-width:0;padding:16px 6px 14px;border:1px solid var(--border-soft);border-radius:14px;background:rgba(0,0,0,.22)}
+  .point::before{position:static;transform:none;display:block;margin:0 auto 10px}
+  .point.future{border-style:dashed;background:transparent}
+  .point .d{font-size:12.5px;white-space:nowrap}
+  /* charts */
+  .chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .chart-head h3{font-family:'Sora',sans-serif;font-size:19px;line-height:1.3}
+  .chart-sub{color:var(--muted);font-size:13.5px;margin-top:4px;max-width:560px}
+  .live-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid rgba(52,211,153,.45);background:rgba(52,211,153,.1);color:#a7f3d0;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+  .live-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:ping 2s cubic-bezier(0,0,.2,1) infinite;flex:0 0 auto}
+  .chart-svg{width:100%;max-width:780px;height:auto;display:block;margin:10px auto 0}
+  .chart-grid{stroke:rgba(255,255,255,.08);stroke-width:1;stroke-dasharray:4 6}
+  .chart-axis{fill:var(--faint);font-size:20px;font-family:'Inter',sans-serif}
+  .chart-val{fill:#f4f7fc;font-size:33px;font-weight:800;font-family:'Sora',sans-serif}
+  .chart-date{fill:var(--muted);font-size:22px;font-weight:600;font-family:'Inter',sans-serif}
+  .chart-line{fill:none;stroke:url(#lineGrad);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.9s cubic-bezier(.16,1,.3,1) .2s}
+  .in .chart-line{stroke-dashoffset:0}
+  .chart-area{opacity:0;transition:opacity 1.2s ease .8s}
+  .in .chart-area{opacity:1}
+  .chart-pt{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .55s cubic-bezier(.34,1.56,.64,1)}
+  .in .chart-pt{transform:scale(1)}
+  .pulse-ring{transform-box:fill-box;transform-origin:center;animation:chartPulse 2.2s ease-out infinite}
+  @keyframes chartPulse{0%{transform:scale(.5);opacity:.8}70%{transform:scale(2.6);opacity:0}100%{transform:scale(2.6);opacity:0}}
+  .chart-note{color:var(--faint);font-size:12.5px;margin-top:8px}
+  .vbars{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+  .vbar-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14.5px;margin-bottom:8px}
+  .vbar-label b{font-weight:700;min-width:0}
+  .vbar-label .val{font-family:'Sora',sans-serif;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cyan)}
+  .vbar-label small{display:block;color:var(--faint);font-size:12px;font-weight:600;margin-top:2px}
+  .vbar-track{height:18px;background:rgba(0,0,0,.42);border:1px solid var(--border-soft);border-radius:10px;overflow:hidden}
+  .vbar-fill{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#0369a1,var(--cyan) 70%,var(--green));transition:width 1.7s cubic-bezier(.16,1,.3,1) .25s}
+  .in .vbar-fill{width:var(--w)}
+  @media(max-width:640px){
+    .wrap{padding:0 16px 64px}
+    .card{padding:22px 16px}
+    .marquee{margin-left:-16px;margin-right:-16px}
+    .ba-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"antes depois" "mid mid";gap:10px}
+    .ba-card.antes{grid-area:antes}
+    .ba-card.depois{grid-area:depois}
+    .ba-card{padding:18px 10px}
+    .ba-num{font-size:clamp(34px,11vw,46px)}
+    .ba-mid{grid-area:mid;flex-direction:row;justify-content:center;gap:12px;padding:2px 0}
+    .ba-arrow{font-size:20px;animation:none;transform:rotate(90deg)}
+    .ba-badge{font-size:16px;padding:7px 18px}
+    .timeline{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .point{padding:14px 4px 12px}
+    .point .v{font-size:19px}
+    .point .d{font-size:11.5px}
+    .sched-grid{grid-template-columns:minmax(0,1fr)}
+    .chart-head h3{font-size:17px}
+    .vbar-label .val{font-size:17px}
+  }
 </style>
 </head>
 <body>
@@ -454,6 +514,31 @@
         </tbody>
       </table>
     </div>
+
+    <div class="card reveal reveal-zoom d1">
+      <div class="chart-head">
+        <div>
+          <h3>Views por reel</h3>
+          <p class="chart-sub">Os 3 reels do período somam <b style="color:var(--text)"><span class="count" data-target="24504">0</span> visualizações</b> — média de 8.168 por reel.</p>
+        </div>
+        <span class="live-badge"><span class="dot"></span>Última leitura · 29/dez/2026</span>
+      </div>
+      <div class="vbars">
+        <div>
+          <div class="vbar-label"><b>Reel de estreia<small>18/dez · sexta, 13:06 · mais visto da história da conta</small></b><span class="val"><span class="count" data-target="16448">0</span></span></div>
+          <div class="vbar-track"><div class="vbar-fill" style="--w:100%"></div></div>
+        </div>
+        <div>
+          <div class="vbar-label"><b>Segundo reel<small>21/dez · segunda, 13:11</small></b><span class="val"><span class="count" data-target="6507">0</span></span></div>
+          <div class="vbar-track"><div class="vbar-fill" style="--w:39.6%"></div></div>
+        </div>
+        <div>
+          <div class="vbar-label"><b>Reel mais recente<small>29/dez · terça, 04:57 · ainda subindo</small></b><span class="val"><span class="count" data-target="1549">0</span></span></div>
+          <div class="vbar-track"><div class="vbar-fill" style="--w:9.4%"></div></div>
+        </div>
+      </div>
+      <p class="chart-note">Barras proporcionais às visualizações de cada reel na última leitura.</p>
+    </div>
     <div class="card reveal reveal-right d2">
       <div class="kicker">Leitura dos dados</div>
       <p class="reading">A conta já teve picos de visualização antes — 8.032 views em 3/nov e 4.317 em 10/nov — mas com apenas <b>6–7 curtidas</b> cada. Os reels do período atual convertem visualização em interação: <b>29 e 35 curtidas</b>, além de comentários. É alcance com público interessado, não só número.</p>
@@ -544,6 +629,43 @@
         </div>
       </div>
       <p class="ba-note">Desde o primeiro registro são <b>+37 seguidores em uma semana</b> de trabalho. A cada terça um novo registro entra na linha do tempo abaixo, com a <b>curva de crescimento em número exato</b> — semana a semana, sem estimativa.</p>
+
+      <div class="chart-head" style="margin-top:38px">
+        <div>
+          <h3>Evolução de seguidores</h3>
+          <p class="chart-sub">Curva desenhada com os registros reais do acompanhamento — cada ponto é uma leitura do Instagram.</p>
+        </div>
+        <span class="live-badge"><span class="dot"></span>Última leitura · 29/dez/2026</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 640 320" role="img" aria-label="Gráfico de linha: seguidores de 801 em 22 de dezembro para 832 em 24 de dezembro e 838 em 29 de dezembro de 2026">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#34d399"/>
+          </linearGradient>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(52,211,153,.32)"/><stop offset="1" stop-color="rgba(52,211,153,0)"/>
+          </linearGradient>
+        </defs>
+        <line class="chart-grid" x1="70" y1="186" x2="580" y2="186"/>
+        <line class="chart-grid" x1="70" y1="132" x2="580" y2="132"/>
+        <line class="chart-grid" x1="70" y1="77" x2="580" y2="77"/>
+        <text class="chart-axis" x="58" y="191" text-anchor="end">800</text>
+        <text class="chart-axis" x="58" y="137" text-anchor="end">820</text>
+        <text class="chart-axis" x="58" y="82" text-anchor="end">840</text>
+        <path class="chart-area" fill="url(#areaGrad)" d="M100,183 L320,99 L545,83 L545,240 L100,240 Z"/>
+        <path class="chart-line" pathLength="100" d="M100,183 L320,99 L545,83"/>
+        <circle class="chart-pt" cx="100" cy="183" r="9" fill="#0b1220" stroke="#22d3ee" stroke-width="4" style="transition-delay:.35s"/>
+        <circle class="chart-pt" cx="320" cy="99" r="9" fill="#0b1220" stroke="#22d3ee" stroke-width="4" style="transition-delay:1s"/>
+        <circle class="pulse-ring" cx="545" cy="83" r="11" fill="none" stroke="#34d399" stroke-width="3"/>
+        <circle class="chart-pt" cx="545" cy="83" r="10" fill="#34d399" stroke="#06281c" stroke-width="3" style="transition-delay:1.65s"/>
+        <text class="chart-val" x="100" y="158" text-anchor="middle">801</text>
+        <text class="chart-val" x="320" y="74" text-anchor="middle">832</text>
+        <text class="chart-val" x="545" y="56" text-anchor="middle">838</text>
+        <text class="chart-date" x="100" y="272" text-anchor="middle">22/dez</text>
+        <text class="chart-date" x="320" y="272" text-anchor="middle">24/dez</text>
+        <text class="chart-date" x="545" y="272" text-anchor="middle">29/dez</text>
+      </svg>
+      <p class="chart-note">Escala ampliada para mostrar a subida. Nova leitura toda terça-feira — o próximo ponto entra aqui.</p>
       <div class="timeline">
         <div class="point"><div class="v">801</div><div class="d">22/dez/2026</div></div>
         <div class="point"><div class="v">832</div><div class="d">24/dez/2026</div></div>
@@ -576,7 +698,7 @@
     <div class="credit">
       <div class="f-brand">Acompanhamento de marketing</div>
       <p>Daniell Santtos · <a href="https://www.instagram.com/roniereooficial" target="_blank" rel="noopener">@roniereooficial</a><br>
-      Dados do Instagram <a href="https://www.instagram.com/agilsolucoesvisuaisrr" target="_blank" rel="noopener">@agilsolucoesvisuaisrr</a>, atualizados semanalmente. <span style="color:var(--faint)">· v10</span></p>
+      Dados do Instagram <a href="https://www.instagram.com/agilsolucoesvisuaisrr" target="_blank" rel="noopener">@agilsolucoesvisuaisrr</a>, atualizados semanalmente. <span style="color:var(--faint)">· v11</span></p>
     </div>
   </footer>
 
